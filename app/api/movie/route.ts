@@ -59,6 +59,10 @@ export async function POST(request: Request) {
 
     const genres = movieInfo.genres?.map((genre: any) => genre.name) || [];
 
+    const reviews = await moviedb.movieReviews({ id: tmdbId });
+
+    console.log('👉 reviews: ', reviews);
+
     const responseData = {
       id: movieInfo.id,
       imdbId: imdbId,
@@ -72,6 +76,7 @@ export async function POST(request: Request) {
       voteCount: movieInfo.vote_count,
       genres: genres,
       cast: cast,
+      reviews: reviews,
     };
 
     return NextResponse.json(responseData);

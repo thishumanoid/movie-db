@@ -9,6 +9,7 @@ import PlotSummary from '@/components/PlotSummary';
 import SentimentPanel from '@/components/SentimentPanel';
 import LoadingSkeleton from '@/components/LoadingSkeleton';
 import ErrorDisplay from '@/components/ErrorDisplay';
+import MovieReviews from '@/components/MovieReviews';
 
 export default function MovieDetail({ params }: { params: Promise<{ imdbId: string }> }) {
   const router = useRouter();
@@ -132,6 +133,8 @@ export default function MovieDetail({ params }: { params: Promise<{ imdbId: stri
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <SentimentPanel data={sentimentData} isLoading={isLoading} />
             </div>
+
+            <MovieReviews reviews={movieData.reviews} />
           </div>
         )}
       </main>

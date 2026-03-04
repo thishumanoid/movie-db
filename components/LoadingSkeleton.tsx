@@ -57,7 +57,7 @@ export default function LoadingSkeleton() {
           <Separator className="my-6" />
 
           {/* Sentiment Panel Skeleton */}
-          <Card className="border-indigo-100 bg-indigo-50/30">
+          <Card className="border-info/20 bg-info/5">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">

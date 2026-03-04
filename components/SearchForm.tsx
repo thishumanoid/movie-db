@@ -51,8 +51,8 @@ export default function SearchForm() {
           placeholder="e.g. tt0133093"
           className={`pl-10 pr-24 py-6 text-lg rounded-2xl shadow-sm transition-all border focus-visible:ring-1 ${
             error
-              ? 'border-red-500 focus-visible:ring-red-500'
-              : 'border-slate-200 hover:border-slate-300 focus-visible:ring-primary focus-visible:border-primary'
+              ? 'border-destructive focus-visible:ring-destructive'
+              : 'border-border hover:border-muted-foreground/30 focus-visible:ring-primary focus-visible:border-primary'
           }`}
         />
         <div className="absolute inset-y-1 right-1 flex items-center">
@@ -68,17 +68,25 @@ export default function SearchForm() {
       </div>
 
       {error && (
-        <p className="text-sm font-medium text-red-500 animate-in fade-in slide-in-from-top-1 pl-1">
+        <p className="text-sm font-medium text-destructive animate-in fade-in slide-in-from-top-1 pl-1">
           {error}
         </p>
       )}
 
       <div className="flex gap-2 items-center justify-center mt-8">
         <span className="text-muted-foreground/50">Try these: </span>
-        <Button className="bg-transparent" variant={'outline'} onClick={() => setImdbId('tt2015381')}>
+        <Button
+          className="bg-transparent"
+          variant={'outline'}
+          onClick={() => setImdbId('tt2015381')}
+        >
           tt2015381
         </Button>
-        <Button className="bg-transparent" variant={'outline'} onClick={() => setImdbId('tt2015381')}>
+        <Button
+          className="bg-transparent"
+          variant={'outline'}
+          onClick={() => setImdbId('tt2015381')}
+        >
           tt10872600
         </Button>
       </div>

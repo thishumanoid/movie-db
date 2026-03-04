@@ -65,10 +65,10 @@ export default function MovieCard({
             {year || 'Unknown Year'}
           </div>
 
-          <div className="flex items-center bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-400 px-3 py-1 rounded-full text-sm font-bold">
-            <Star className="w-4 h-4 mr-1.5 fill-amber-500 text-amber-500" />
+          <div className="flex items-center bg-warning/10 text-warning px-3 py-1 rounded-full text-sm font-bold">
+            <Star className="w-4 h-4 mr-1.5 fill-warning text-warning" />
             {rating.toFixed(1)}{' '}
-            <span className="text-amber-800/60 dark:text-amber-500/60 ml-1 font-normal text-xs">
+            <span className="text-warning/60 ml-1 font-normal text-xs">
               ({voteCount.toLocaleString()} votes)
             </span>
           </div>
@@ -80,7 +80,7 @@ export default function MovieCard({
               <Badge
                 key={genre}
                 variant="secondary"
-                className="px-3 py-1 text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-300 border-none"
+                className="px-3 py-1 text-sm bg-muted hover:bg-muted/80 text-foreground dark:text-slate-300 border-none"
               >
                 {genre}
               </Badge>
@@ -110,7 +110,7 @@ export default function MovieCard({
                       alt={actor.name}
                       className="object-cover w-full h-full"
                     />
-                    <AvatarFallback className="bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                    <AvatarFallback className="bg-muted text-muted-foreground">
                       {actor.name
                         .split(' ')
                         .map((n) => n[0])

@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -38,6 +38,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,6 +86,13 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  --success: oklch(0.627 0.265 149.213);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+  --info: oklch(0.488 0.243 264.376);
+  --info-foreground: oklch(0.985 0 0);
 }
 
 .dark {
@@ -114,6 +127,13 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --success: oklch(0.627 0.265 149.213);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+  --info: oklch(0.488 0.243 264.376);
+  --info-foreground: oklch(0.985 0 0);
 }
 
 @layer base {
@@ -125,30 +145,31 @@
   }
 }
 
-html, body {
-  font-family: "Inter", sans-serif !important;
+html,
+body {
+  font-family: 'Inter', sans-serif !important;
 }
 
 ::selection {
-  background-color: #ff9d48;
-  color: #000000;
+  background-color: var(--warning);
+  color: var(--warning-foreground);
 }
 
 ::-moz-selection {
-  background-color: #ff9d48;
-  color: #000000;
+  background-color: var(--warning);
+  color: var(--warning-foreground);
 }
 
 ::-webkit-scrollbar {
   width: 6px;
-  scrollbar-color: #262626;
+  scrollbar-color: var(--muted-foreground);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #262626;
+  background-color: var(--muted-foreground);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0);
+  background: transparent;
 }

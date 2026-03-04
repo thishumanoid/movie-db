@@ -1,6 +1,6 @@
-import { MovieDb } from 'moviedb-promise'
+import { MovieDb } from 'moviedb-promise';
 
 
-const moviedb = new MovieDb(process.env.TMDB_API_KEY!)
+const moviedb = new MovieDb(process.env.TMDB_API_KEY!);
 
-export default moviedb
+export default moviedb;

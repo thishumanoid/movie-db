@@ -49,7 +49,7 @@ export default function SearchForm() {
             if (error) setError('');
           }}
           placeholder="e.g. tt0133093"
-          className={`pl-10 pr-24 py-6 text-lg rounded-2xl shadow-sm transition-all border-2 ${
+          className={`pl-10 pr-24 py-6 text-lg rounded-2xl shadow-sm transition-all border focus-visible:ring-1 ${
             error
               ? 'border-red-500 focus-visible:ring-red-500'
               : 'border-slate-200 hover:border-slate-300 focus-visible:ring-primary focus-visible:border-primary'
@@ -59,9 +59,9 @@ export default function SearchForm() {
           <Button
             type="submit"
             size="lg"
-            className="rounded-xl h-full px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium shadow-sm"
+            className="rounded-xl h-full px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium shadow-sm cursor-pointer"
           >
-            <Search className="h-4 w-4 mr-2 hidden sm:block" />
+            <Search className="h-4 w-4 hidden sm:block" />
             Find
           </Button>
         </div>
@@ -72,6 +72,16 @@ export default function SearchForm() {
           {error}
         </p>
       )}
+
+      <div className="flex gap-2 items-center justify-center mt-8">
+        <span className="text-muted-foreground/50">Try these: </span>
+        <Button className="bg-transparent" variant={'outline'} onClick={() => setImdbId('tt2015381')}>
+          tt2015381
+        </Button>
+        <Button className="bg-transparent" variant={'outline'} onClick={() => setImdbId('tt2015381')}>
+          tt10872600
+        </Button>
+      </div>
     </form>
   );
 }

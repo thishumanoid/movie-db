@@ -13,12 +13,11 @@ export default function Home() {
 
       <main className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
 
-        <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900">
-          Discover Movie <br className="hidden sm:block" />
-          <span className="text-indigo-600">Sentiments.</span>
+        <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">
+          Discover <span className="text-orange-500">Movies</span> <br className="hidden sm:block" />
         </h1>
 
-        <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
+        <p className="text-lg md:text-xl text-slate-600/50 max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
           Enter an IMDb ID to instantly unlock comprehensive movie details and deep AI-analyzed
           audience sentiment.
         </p>
@@ -28,37 +27,13 @@ export default function Home() {
           <SearchForm />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left w-full max-w-3xl mt-8">
-          <div className="flex bg-white/60 backdrop-blur-md p-6 rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex-shrink-0 h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center mr-4">
-              <Film className="h-6 w-6 text-slate-700" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 mb-1">Instant Details</h3>
-              <p className="text-slate-600 text-sm">
-                Get posters, plots, ratings and cast information instantly from TMDB.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex bg-white/60 backdrop-blur-md p-6 rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex-shrink-0 h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
-              <BarChart3 className="h-6 w-6 text-indigo-700" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 mb-1">AI Audience Analysis</h3>
-              <p className="text-slate-600 text-sm">
-                Gemini analyzes plot and genre to predict audience reception and appeal.
-              </p>
-            </div>
-          </div>
-        </div>
+        
       </main>
 
       <br />
       <br />
       <footer className="absolute bottom-6 text-center w-full text-slate-400 text-sm font-medium">
-        Build with ❤️ & ☕
+        Made with ❤️ by Himanshu
       </footer>
     </div>
   );

@@ -13,11 +13,11 @@ export default function Home() {
 
       <main className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
         <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">
-          The Movies <span className="text-warning">DB</span> <br className="hidden sm:block" />
+          The Movies <span className="text-primary">DB</span> <br className="hidden sm:block" />
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
-          Enter an IMDb ID to get started
+          Paste an IMDb ID. Get details and AI analysis.
         </p>
 
         <div className="w-full max-w-xl mx-auto mb-16 relative">

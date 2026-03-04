@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
-  Sparkles,
   TrendingUp,
   TrendingDown,
   Minus,
@@ -10,7 +9,6 @@ import {
   HeartPulse,
   Zap,
 } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
 
 interface SentimentData {
   sentimentClassification: 'positive' | 'mixed' | 'negative';
@@ -28,7 +26,7 @@ interface SentimentPanelProps {
 
 export default function SentimentPanel({ data, isLoading }: SentimentPanelProps) {
   if (isLoading) {
-    return null; // Handled by outer Skeleton
+    return null;
   }
 
   if (!data) {
@@ -79,7 +77,7 @@ export default function SentimentPanel({ data, isLoading }: SentimentPanelProps)
 
   return (
     <Card
-      className={`col-span-1 md:col-span-3 border-2 shadow-md overflow-hidden ${config.borderClass} ${config.bgClass} mt-8`}
+      className={`col-span-1 md:col-span-3 border-2 shadow-none overflow-hidden ${config.borderClass} ${config.bgClass} mt-8`}
     >
       <CardHeader className="border-b border-inherit px-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -105,21 +103,21 @@ export default function SentimentPanel({ data, isLoading }: SentimentPanelProps)
             </span>
             <span className={`text-xl font-black ${config.color}`}>{sentimentScore}/100</span>
           </div>
-          <div className="h-3 w-full border bg-muted/50 rounded-full overflow-hidden mb-6">
+          <div className="h-3 w-full border bg-black/20 rounded-full overflow-hidden mb-6">
             <div
               className={`h-full transition-all duration-500 ease-in-out ${config.progressColor}`}
               style={{ width: `${sentimentScore}%` }}
             />
           </div>
 
-          <p className="text-lg leading-relaxed text-foreground md:text-xl font-medium">
-            "{summary}"
+          <p className="text-lg leading-relaxed text-foreground/80 md:text-xl font-medium">
+            {summary}
           </p>
         </div>
 
         {/* Strengths & Criticisms */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div className="bg-card/40 rounded-xl p-5 border border-border">
+          <div className="bg-card rounded-xl p-5 border border-border">
             <h4 className="flex items-center font-bold text-success mb-4 text-lg">
               <CheckCircle2 className="w-5 h-5 mr-2" /> Key Strengths
             </h4>
@@ -137,7 +135,7 @@ export default function SentimentPanel({ data, isLoading }: SentimentPanelProps)
             </ul>
           </div>
 
-          <div className="bg-card/40 rounded-xl p-5 border border-border">
+          <div className="bg-card rounded-xl p-5 border border-border">
             <h4 className="flex items-center font-bold text-destructive mb-4 text-lg">
               <XCircle className="w-5 h-5 mr-2" /> Common Criticisms
             </h4>
@@ -157,10 +155,10 @@ export default function SentimentPanel({ data, isLoading }: SentimentPanelProps)
         </div>
 
         {/* Audience Appeal */}
-        <div className="flex bg-info/10 rounded-lg p-5 border border-info/20">
-          <HeartPulse className="w-8 h-8 text-info mr-4 shrink-0 mt-0.5" />
+        <div className="flex rounded-lg p-5 border border-primary/40">
+          <HeartPulse className="w-8 h-8 text-primary mr-4 shrink-0 mt-0.5" />
           <div>
-            <h4 className="font-bold text-info mb-1 text-sm uppercase tracking-wider">
+            <h4 className="font-bold text-primary mb-1 text-sm uppercase tracking-wider">
               Audience Appeal
             </h4>
             <p className="text-foreground font-medium">

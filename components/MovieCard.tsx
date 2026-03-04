@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star, Calendar, Users } from 'lucide-react';
 import Image from 'next/image';
+import PlotSummary from './PlotSummary';
 
 interface CastMember {
   name: string;
@@ -18,6 +19,7 @@ interface MovieCardProps {
   voteCount: number;
   genres: string[];
   cast: CastMember[];
+  plot: string;
 }
 
 export default function MovieCard({
@@ -28,6 +30,7 @@ export default function MovieCard({
   voteCount,
   genres,
   cast,
+  plot,
 }: MovieCardProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
@@ -86,6 +89,8 @@ export default function MovieCard({
             <Badge variant="outline">No genres listed</Badge>
           )}
         </div>
+
+        <PlotSummary plot={plot} />
 
         {/* Cast Section */}
         <div className="mt-auto pt-6 border-t border-border">

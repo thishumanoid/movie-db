@@ -126,10 +126,10 @@ export default function MovieDetail({ params }: { params: Promise<{ imdbId: stri
               voteCount={movieData.voteCount}
               genres={movieData.genres}
               cast={movieData.cast}
+              plot={movieData.plot}
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <PlotSummary plot={movieData.plot} />
               <SentimentPanel data={sentimentData} isLoading={isLoading} />
             </div>
           </div>

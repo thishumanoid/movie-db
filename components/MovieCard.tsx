@@ -68,7 +68,7 @@ export default function MovieCard({
           <div className="flex items-center bg-warning/10 text-warning px-3 py-1 rounded-full text-sm font-bold">
             <Star className="w-4 h-4 mr-1.5 fill-warning text-warning" />
             {rating.toFixed(1)}{' '}
-            <span className="text-warning/60 ml-1 font-normal text-xs">
+            <span className="text-warning ml-1 font-normal text-xs">
               ({voteCount.toLocaleString()} votes)
             </span>
           </div>

@@ -35,7 +35,7 @@ const ReviewCard = ({ review }: { review: Review }) => {
     <div className="group relative bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+          <div className="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
             <User className="w-5 h-5" />
           </div>
           <div>
@@ -105,15 +105,15 @@ export default function MovieReviews({ reviews }: MovieReviewsProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-6">
-        {reviews.results.slice(0, 5).map((review) => (
+        {reviews.results.slice(0, 10).map((review) => (
           <ReviewCard key={review.id} review={review} />
         ))}
       </div>
 
-      {reviews.results.length > 5 && (
+      {reviews.results.length > 10 && (
         <div className="text-center pt-4">
           <p className="text-sm text-slate-500">
-            Showing latest 5 of {reviews.results.length} reviews.
+            Showing latest 10 of {reviews.results.length} reviews.
           </p>
         </div>
       )}

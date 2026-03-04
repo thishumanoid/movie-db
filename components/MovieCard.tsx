@@ -74,7 +74,7 @@ export default function MovieCard({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-4">
           {genres.length > 0 ? (
             genres.map((genre) => (
               <Badge

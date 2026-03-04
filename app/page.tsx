@@ -32,7 +32,7 @@ export default function Home() {
       <br />
       <br />
       <footer className="absolute bottom-6 text-center w-full text-slate-400 text-sm font-medium">
-        Made with ❤️ by Himanshu
+        Made with ❤️ by <a className="underline" href="https://x.com/ThisEarthian" target="_blank">Himanshu</a>
       </footer>
     </div>
   );

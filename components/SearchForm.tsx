@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Film } from 'lucide-react';
+import { Search, Film, Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
 export default function SearchForm() {
   const [imdbId, setImdbId] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
   const validateImdbId = (id: string) => {
@@ -32,6 +33,7 @@ export default function SearchForm() {
     }
 
     setError('');
+    setIsLoading(true);
     router.push(`/movie/${imdbId.trim()}`);
   };
 
@@ -44,12 +46,13 @@ export default function SearchForm() {
         <Input
           type="text"
           value={imdbId}
+          disabled={isLoading}
           onChange={(e) => {
             setImdbId(e.target.value);
             if (error) setError('');
           }}
           placeholder="e.g. tt0133093"
-          className={`pl-10 pr-24 py-6 text-lg rounded-2xl shadow-sm transition-all border focus-visible:ring-1 ${
+          className={`pl-10 pr-32 py-6 text-lg rounded-2xl shadow-sm transition-all border focus-visible:ring-1 ${
             error
               ? 'border-destructive focus-visible:ring-destructive'
               : 'border-border hover:border-muted-foreground/30 focus-visible:ring-primary focus-visible:border-primary'
@@ -59,10 +62,20 @@ export default function SearchForm() {
           <Button
             type="submit"
             size="lg"
-            className="rounded-xl h-full px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium shadow-sm cursor-pointer"
+            disabled={isLoading}
+            className="rounded-xl h-full px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium shadow-sm cursor-pointer min-w-[100px]"
           >
-            <Search className="h-4 w-4 hidden sm:block" />
-            Find
+            {isLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                <span>Finding...</span>
+              </>
+            ) : (
+              <>
+                <Search className="h-4 w-4 hidden sm:block mr-2" />
+                <span>Find</span>
+              </>
+            )}
           </Button>
         </div>
       </div>
@@ -78,6 +91,7 @@ export default function SearchForm() {
         <Button
           className="bg-transparent"
           variant={'outline'}
+          disabled={isLoading}
           onClick={() => setImdbId('tt2015381')}
         >
           tt2015381
@@ -85,7 +99,8 @@ export default function SearchForm() {
         <Button
           className="bg-transparent"
           variant={'outline'}
-          onClick={() => setImdbId('tt2015381')}
+          disabled={isLoading}
+          onClick={() => setImdbId('tt10872600')}
         >
           tt10872600
         </Button>

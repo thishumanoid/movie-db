@@ -1,4 +1,4 @@
-# MovieDB - Research Movies using AI
+# MovieDB - Analyze Movies with AI
 
 A web app built with **Next.js** that provides detailed movie information and AI-powered  sentiment analysis. Simply enter an IMDb ID (e.g., `tt0133093`) to get started :)
 
@@ -66,7 +66,7 @@ pnpm test
 
 ---
 
-## 📝 Assumptions & Limitations
+## 🧠 Assumptions & Limitations
 
 - **IMDb IDs Only**: The application currently expects a valid IMDb Movie ID (format: `tt` followed by 7-10 digits).
 - **Movies Only**: The system is optimized for movies. Web Series IDs may result in incomplete data or errors as the current API integration focuses on movie endpoints, though i can implement web series too but you guys only mentioned movies :)

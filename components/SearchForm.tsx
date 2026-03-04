@@ -92,9 +92,9 @@ export default function SearchForm() {
           className="bg-transparent"
           variant={'outline'}
           disabled={isLoading}
-          onClick={() => setImdbId('tt2015381')}
+          onClick={() => setImdbId('tt1375666')}
         >
-          tt2015381
+          tt1375666
         </Button>
         <Button
           className="bg-transparent"

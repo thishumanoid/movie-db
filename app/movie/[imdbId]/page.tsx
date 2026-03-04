@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, use } from 'react';
+import { useEffect, useState, use, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -20,24 +20,33 @@ export default function MovieDetail({ params }: { params: Promise<{ imdbId: stri
   const [sentimentData, setSentimentData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<{ title: string; message: string } | null>(null);
+  const requestCount = useRef(0);
 
   const fetchData = async () => {
     setIsLoading(true);
     setError(null);
     setSentimentData(null);
+    const requestId = ++requestCount.current;
 
     try {
-      // 1. Fetch Movie Data
-      const movieRes = await fetch(`/api/movie?imdbId=${imdbId}`);
+      const movieRes = await fetch('/api/movie', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imdbId }),
+      });
       if (!movieRes.ok) {
         const errData = await movieRes.json();
         throw new Error(errData.error || 'Failed to fetch movie details');
       }
       const mData = await movieRes.json();
-      console.log('movie result: ', mData)
+
+      // If a newer request has started, ignore this one
+      if (requestId !== requestCount.current) return;
+
+      console.log('✅ Movie data received:', mData);
       setMovieData(mData);
 
-      // 2. Fetch Sentiment Analysis
+      console.log('🔄 Fetching sentiment for:', mData.title);
       try {
         const sentimentRes = await fetch('/api/sentiment', {
           method: 'POST',
@@ -53,18 +62,19 @@ export default function MovieDetail({ params }: { params: Promise<{ imdbId: stri
 
         if (sentimentRes.ok) {
           const sData = await sentimentRes.json();
+          console.log('sentiment result: ', sData);
           setSentimentData(sData);
         } else {
           console.warn('Sentiment analysis failed, but movie data loaded');
-          // Don't throw here, just leave sentimentData as null to show unavailable state
         }
       } catch (sentimentErr) {
         console.warn('Failed to connect to sentiment API:', sentimentErr);
-        // Continue with just movie data
+        // showing just movie data
       }
     } catch (err: any) {
+      if (requestId !== requestCount.current) return;
       console.error('Error in detail page:', err);
-      // Determine what kind of error this is based on message
+      // Determine what kind of error this is
       const isNotFound = err.message.toLowerCase().includes('not found');
       const isInvalid = err.message.toLowerCase().includes('invalid');
 
@@ -73,7 +83,9 @@ export default function MovieDetail({ params }: { params: Promise<{ imdbId: stri
         message: err.message || 'An unexpected error occurred while fetching data.',
       });
     } finally {
-      setIsLoading(false);
+      if (requestId === requestCount.current) {
+        setIsLoading(false);
+      }
     }
   };
 

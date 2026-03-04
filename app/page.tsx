@@ -1,5 +1,5 @@
 import SearchForm from '@/components/SearchForm';
-import { Sparkles, Film, BarChart3 } from 'lucide-react';
+import { Film, BarChart3 } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -11,13 +11,7 @@ export default function Home() {
         style={{ animationDelay: '2s' }}
       />
 
-      <main className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center -mt-10">
-        <div className="inline-flex items-center justify-center p-2 bg-indigo-50 border border-indigo-100 rounded-2xl mb-8 shadow-sm">
-          <Sparkles className="w-5 h-5 text-indigo-500 mr-2" />
-          <span className="text-sm font-semibold text-indigo-800 tracking-wide uppercase">
-            AI-Powered Movie Insights
-          </span>
-        </div>
+      <main className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
 
         <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900">
           Discover Movie <br className="hidden sm:block" />
@@ -61,9 +55,10 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Footer */}
+      <br />
+      <br />
       <footer className="absolute bottom-6 text-center w-full text-slate-400 text-sm font-medium">
-        Powered by TMDB & Google Gemini
+        Build with ❤️ & ☕
       </footer>
     </div>
   );

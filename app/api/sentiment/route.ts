@@ -1,11 +1,33 @@
 import { NextResponse } from 'next/server';
-import { generateText } from 'ai';
-import google from '@/lib/geminiClient';
+import { generateText, Output } from 'ai';
+import { createGroq } from '@ai-sdk/groq';
+import { z } from 'zod';
+
+const groq = createGroq({
+  apiKey: process.env.GROQ_API_KEY,
+});
+
+const sentimentSchema = z.object({
+  sentimentClassification: z.enum(['positive', 'mixed', 'negative']),
+  sentimentScore: z.number().min(0).max(100),
+  summary: z.string(),
+  strengths: z.array(z.string()),
+  criticisms: z.array(z.string()),
+  audienceAppeal: z.string(),
+});
+
+
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { movieTitle, plot, genres, rating, voteCount } = body;
+
+    console.log('movieTitle', movieTitle);
+    console.log('plot', plot);
+    console.log('genres', genres);
+    console.log('rating', rating);
+    console.log('voteCount', voteCount);
 
     if (!movieTitle || !plot) {
       return NextResponse.json({ error: 'Missing required movie details' }, { status: 400 });
@@ -28,12 +50,14 @@ Respond in the following JSON format only, no markdown, no extra text:
 }`;
 
     const { text } = await generateText({
-      model: google('gemini-2.5-flash'), // Using appropriate model
+      model: groq('openai/gpt-oss-120b'),
+      output: Output.object({
+        schema: sentimentSchema,
+      }),
       prompt: prompt,
     });
 
     try {
-      // Clean potential markdown from response if Gemini still included it
       const cleanedText = text
         .replace(/```json/g, '')
         .replace(/```/g, '')

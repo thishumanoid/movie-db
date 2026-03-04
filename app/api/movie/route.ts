@@ -1,23 +1,28 @@
 import { NextResponse } from 'next/server';
 import moviedb from '@/lib/TMDBClient';
-import { MovieResponse, ExternalId } from 'moviedb-promise';
+import { ExternalId } from 'moviedb-promise';
 
-export async function GET(request: Request) {
+export async function POST(request: Request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const imdbId = searchParams.get('imdbId');
+    const body = await request.json();
+    const { imdbId } = body;
+
+    console.log('imdbId', imdbId);
 
     if (!imdbId) {
       return NextResponse.json({ error: 'imdbId is required' }, { status: 400 });
     }
 
-    const imdbRegex = /^tt\d{7,8}$/;
+    /// regex check
+    const imdbRegex = /^tt\d{7,10}$/;
     if (!imdbRegex.test(imdbId)) {
+      console.log('❌ Invalid IMDb ID format:', imdbId);
       return NextResponse.json({ error: 'Invalid IMDb ID format' }, { status: 400 });
     }
 
-    // Find TMDB ID using IMDb ID
     const findResult = await moviedb.find({ id: imdbId, external_source: ExternalId.ImdbId });
+
+    console.log('👉 findResult: ', findResult);
 
     if (!findResult.movie_results || findResult.movie_results.length === 0) {
       return NextResponse.json({ error: 'Movie not found on TMDB' }, { status: 404 });
@@ -29,14 +34,16 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Movie not found on TMDB' }, { status: 404 });
     }
 
-    // Get full movie details and credits
+    // fetch more details abt the movie
     const movieInfo = (await moviedb.movieInfo({
       id: tmdbId,
       append_to_response: 'credits',
     })) as any;
 
+    console.log('👉 movieInfo: ', movieInfo);
+
     if (!movieInfo) {
-      return NextResponse.json({ error: 'Movie details not found' }, { status: 404 });
+      return NextResponse.json({ error: 'movie details not found' }, { status: 404 });
     }
 
     const releaseYear = movieInfo.release_date ? movieInfo.release_date.split('-')[0] : '';
@@ -68,8 +75,11 @@ export async function GET(request: Request) {
     };
 
     return NextResponse.json(responseData);
-  } catch (error) {
-    console.error('Error fetching movie data:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  } catch (error: any) {
+    console.error('❌ Error fetching movie data:', error);
+    return NextResponse.json(
+      { error: 'Internal server error', details: error.message },
+      { status: 500 },
+    );
   }
 }
